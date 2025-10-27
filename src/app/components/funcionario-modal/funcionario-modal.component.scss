@@ -1,0 +1,327 @@
+// Variables
+$prm-blue-primary: #1E4B8B;
+$prm-blue-light: #2E5BA0;
+$prm-blue-dark: #0F2A4A;
+$prm-red: #DC2626;
+$prm-white: #FFFFFF;
+$prm-gray-light: #F8F9FA;
+$prm-gray-medium: #6B7280;
+$prm-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+$prm-shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+$prm-shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+// Modal Backdrop
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+
+    .modal-container {
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+// Modal Container
+.modal-container {
+  position: relative;
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  background: linear-gradient(135deg, $prm-blue-primary 0%, $prm-blue-light 100%);
+  border-radius: 20px;
+  box-shadow: $prm-shadow-heavy;
+  transform: scale(0.9) translateY(-20px);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+// Close Button
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+}
+
+// Modal Content
+.modal-content {
+  display: grid;
+  grid-template-columns: 280px 1fr 260px;
+  min-height: 380px;
+  gap: 25px;
+  padding: 35px;
+}
+
+// Photo Section
+.photo-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .photo-container {
+    .funcionario-photo {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      box-shadow: $prm-shadow-medium;
+    }
+  }
+}
+
+// Info Section
+.info-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  padding: 20px 0;
+
+  .cargo-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .funcionario-name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        flex-shrink: 0;
+
+        i {
+          font-size: 1rem;
+          color: white;
+        }
+      }
+
+      .contact-details {
+        .contact-value {
+          font-size: 1.1rem;
+          font-weight: 600;
+          text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+          word-wrap: break-word;
+        }
+      }
+    }
+  }
+}
+
+// Location Section
+.location-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+
+  .location-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .location-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+    text-align: center;
+  }
+
+  .map-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+
+    .map-placeholder {
+      width: 180px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+
+      i {
+        font-size: 2.5rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      span {
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .flag-container {
+    .dominican-flag-svg {
+      width: 80px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: $prm-shadow-medium;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .modal-container {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .modal-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .photo-section {
+    .photo-container {
+      .funcionario-photo {
+        width: 180px;
+        height: 220px;
+      }
+    }
+  }
+
+  .info-section {
+    .funcionario-name {
+      font-size: 1.6rem;
+    }
+
+    .contact-info {
+      align-items: center;
+      
+      .contact-item {
+        .contact-details {
+          .contact-value {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  .location-section {
+    .location-name {
+      font-size: 1.2rem;
+    }
+
+    .map-container {
+      .map-placeholder {
+        width: 150px;
+        height: 120px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 20px 15px;
+  }
+
+  .info-section {
+    .funcionario-name {
+      font-size: 1.4rem;
+    }
+
+    .contact-info {
+      .contact-item {
+        .contact-details {
+          .contact-value {
+            font-size: 0.95rem;
+          }
+        }
+      }
+    }
+  }
+}

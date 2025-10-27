@@ -1,0 +1,208 @@
+<div class="register-container">
+  <div class="register-card">
+    
+    <!-- Header -->
+    <div class="register-header">
+      <div class="logo-section">
+        <div class="logo-container">
+          <img 
+            src="assets/images/logo.png" 
+            alt="Logo PRM" 
+            class="prm-logo"
+            (error)="onLogoError($event)">
+        </div>
+        <h1 class="app-title">Sistema PRM</h1>
+        <p class="app-subtitle">Registro de Usuario</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()" class="register-form">
+      
+      <h2 class="form-title">Crear Cuenta</h2>
+      
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="nombre" class="form-label">
+          <i class="fas fa-user"></i>
+          Nombre
+        </label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          [(ngModel)]="registerData.nombre"
+          class="form-control"
+          placeholder="Ingrese su nombre"
+          required
+          [disabled]="loading">
+      </div>
+
+      <!-- Apellido -->
+      <div class="form-group">
+        <label for="apellido" class="form-label">
+          <i class="fas fa-user"></i>
+          Apellido
+        </label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          [(ngModel)]="registerData.apellido"
+          class="form-control"
+          placeholder="Ingrese su apellido"
+          required
+          [disabled]="loading">
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="form-label">
+          <i class="fas fa-envelope"></i>
+          Correo Electrónico
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="registerData.email"
+          class="form-control"
+          placeholder="ejemplo@correo.com"
+          required
+          [disabled]="loading">
+      </div>
+
+      <!-- Tipo de Usuario -->
+      <div class="form-group">
+        <label for="rol" class="form-label">
+          <i class="fas fa-user-tag"></i>
+          Tipo de Usuario
+        </label>
+        <select
+          id="rol"
+          name="rol"
+          [(ngModel)]="registerData.rol"
+          class="form-control"
+          required
+          [disabled]="loading">
+          <option value="provincial">Usuario Provincial (Acceso a una provincia)</option>
+          <option value="admin">Administrador (Acceso completo)</option>
+        </select>
+      </div>
+
+      <!-- Provincia (solo para usuarios provinciales) -->
+      <div class="form-group" *ngIf="registerData.rol === 'provincial'">
+        <label for="provincia" class="form-label">
+          <i class="fas fa-map-marker-alt"></i>
+          Provincia Asignada
+        </label>
+        <select
+          id="provincia"
+          name="provincia"
+          [(ngModel)]="registerData.IDProvincia"
+          class="form-control"
+          [required]="registerData.rol === 'provincial'"
+          [disabled]="loading || loadingProvincias">
+          <option value="0">
+            {{ loadingProvincias ? 'Cargando provincias...' : 'Seleccione una provincia' }}
+          </option>
+          <option *ngFor="let provincia of provincias" [value]="provincia.ID">
+            {{ provincia.Descripcion }}
+          </option>
+        </select>
+        <div *ngIf="loadingProvincias" class="loading-indicator">
+          <i class="fas fa-spinner fa-spin"></i>
+          Cargando provincias...
+        </div>
+        <small class="form-help">
+          Como usuario provincial, solo tendrá acceso a los datos de esta provincia.
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password" class="form-label">
+          <i class="fas fa-lock"></i>
+          Contraseña
+        </label>
+        <div class="password-input-group">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            name="password"
+            [(ngModel)]="registerData.password"
+            class="form-control"
+            placeholder="Mínimo 6 caracteres"
+            required
+            [disabled]="loading">
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            [disabled]="loading">
+            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+        <div class="password-requirements">
+          <small>Debe contener al menos una minúscula, una mayúscula y un número</small>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword" class="form-label">
+          <i class="fas fa-lock"></i>
+          Confirmar Contraseña
+        </label>
+        <div class="password-input-group">
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            class="form-control"
+            placeholder="Repita su contraseña"
+            required
+            [disabled]="loading">
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="toggleConfirmPasswordVisibility()"
+            [disabled]="loading">
+            <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ error }}
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn-register"
+        [disabled]="loading || loadingProvincias">
+        <span *ngIf="loading" class="spinner"></span>
+        <i *ngIf="!loading" class="fas fa-user-plus"></i>
+        {{ loading ? 'Registrando...' : 'Crear Cuenta' }}
+      </button>
+
+    </form>
+
+    <!-- Login Link -->
+    <div class="login-link">
+      <p>¿Ya tienes cuenta?</p>
+      <button type="button" class="btn-login" (click)="goToLogin()">
+        <i class="fas fa-sign-in-alt"></i>
+        Iniciar Sesión
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Background -->
+  <div class="background-pattern"></div>
+</div>

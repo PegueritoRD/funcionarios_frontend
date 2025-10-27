@@ -1,0 +1,30 @@
+// Colores del PRM (Partido Revolucionario Moderno)
+// Basados en el logo oficial del PRM
+
+// Azul principal del PRM
+$prm-blue-primary: #1E4B8B;
+$prm-blue-secondary: #143A6B;
+$prm-blue-dark: #0F2E55;
+$prm-blue-light: #2A5BA0;
+
+// Variaciones para diferentes usos
+$prm-blue-hover: #1A4279;
+$prm-blue-focus: rgba(30, 75, 139, 0.25);
+$prm-blue-transparent: rgba(30, 75, 139, 0.1);
+
+// Gradientes del PRM
+$prm-gradient-primary: linear-gradient(135deg, #{$prm-blue-primary} 0%, #{$prm-blue-secondary} 100%);
+$prm-gradient-background: linear-gradient(135deg, #{$prm-blue-primary} 0%, #{$prm-blue-secondary} 50%, #{$prm-blue-dark} 100%);
+$prm-gradient-text: linear-gradient(135deg, #{$prm-blue-primary} 0%, #{$prm-blue-secondary} 100%);
+
+// Colores complementarios
+$white: #ffffff;
+$light-gray: #f8f9fa;
+$medium-gray: #6c757d;
+$dark-gray: #2c3e50;
+$border-gray: #e9ecef;
+
+// Sombras con el tono del PRM
+$prm-shadow-light: 0 2px 10px rgba(30, 75, 139, 0.1);
+$prm-shadow-medium: 0 4px 15px rgba(30, 75, 139, 0.15);
+$prm-shadow-heavy: 0 8px 25px rgba(30, 75, 139, 0.2);

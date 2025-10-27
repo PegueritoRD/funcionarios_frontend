@@ -1,0 +1,216 @@
+<aside class="sidebar">
+  <!-- Logo y título -->
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <div class="logo-circle">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="logo-text">
+        <h3>PRM</h3>
+        <p>Dashboard</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estadísticas principales -->
+  <div class="stats-section">
+    <h4 class="section-title">
+      <i class="fas fa-chart-bar"></i>
+      Estadísticas
+    </h4>
+    
+    <div class="stat-card total-funcionarios">
+      <div class="stat-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ dashboardStats.totalFuncionarios }}</h3>
+        <p>Total Funcionarios</p>
+      </div>
+    </div>
+
+    <div class="stat-card total-provincias">
+      <div class="stat-icon">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ dashboardStats.totalProvincias }}</h3>
+        <p>Provincias</p>
+      </div>
+    </div>
+
+    <div class="stat-card total-municipios">
+      <div class="stat-icon">
+        <i class="fas fa-building"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ dashboardStats.totalMunicipios }}</h3>
+        <p>Municipios</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros rápidos -->
+  <div class="quick-filters">
+    <h4 class="section-title">
+      <i class="fas fa-filter"></i>
+      Filtros Rápidos
+    </h4>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">
+        <i class="fas fa-users"></i>
+        <div class="filter-content">
+          <span class="filter-title">Todos</span>
+          <span class="filter-subtitle">{{ dashboardStats.totalFuncionarios }} funcionarios</span>
+        </div>
+      </button>
+      
+      <button class="filter-btn" [class.active]="activeFilter === 'dajabon'" (click)="setFilter('dajabon')">
+        <i class="fas fa-map-marker-alt"></i>
+        <div class="filter-content">
+          <span class="filter-title">Dajabón</span>
+          <span class="filter-subtitle">Provincia completa</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros por ubicación -->
+  <div class="location-filters">
+    <h4 class="section-title">
+      <i class="fas fa-map"></i>
+      Filtrar por Ubicación
+    </h4>
+    
+    <div class="filter-group">
+      <label class="filter-label">
+        <i class="fas fa-map-marker-alt"></i>
+        Provincia
+      </label>
+      <select 
+        id="provincia" 
+        [(ngModel)]="selectedProvinciaId" 
+        (change)="onProvinciaChange()"
+        class="form-select"
+        [disabled]="userProvinciaOnly">
+        <option value="">{{ userProvinciaOnly ? 'Su provincia asignada' : 'Todas las provincias' }}</option>
+        <option *ngFor="let provincia of provincias" [value]="provincia.ID">
+          {{ provincia.Descripcion }}
+        </option>
+      </select>
+      <small *ngIf="userProvinciaOnly" class="restriction-note">
+        <i class="fas fa-lock"></i>
+        Acceso restringido a su provincia
+      </small>
+    </div>
+
+    <!-- Selector de Municipio -->
+    <div class="filter-group">
+      <label class="filter-label">
+        Municipio
+      </label>
+      <select 
+        class="filter-select" 
+        [(ngModel)]="selectedMunicipioId" 
+        (change)="onMunicipioChange()"
+        [disabled]="!selectedProvinciaId || municipios.length === 0">
+        <option [value]="null">Todos los municipios</option>
+        <option 
+          *ngFor="let municipio of municipios" 
+          [value]="municipio.ID">
+          {{ municipio.Descripcion }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Botón limpiar filtros -->
+    <button 
+      class="clear-filters-btn" 
+      (click)="clearLocationFilters()"
+      [disabled]="!selectedProvinciaId && !selectedMunicipioId">
+      <i class="fas fa-times"></i>
+      Limpiar Filtros
+    </button>
+  </div>
+
+  <!-- Filtros adicionales -->
+  <div class="additional-filters">
+    <h4 class="section-title">
+      <i class="fas fa-sliders-h"></i>
+      Otros Filtros
+    </h4>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn" [class.active]="activeFilter === 'recent'" (click)="setFilter('recent')">
+        <i class="fas fa-clock"></i>
+        <div class="filter-content">
+          <span class="filter-title">Recientes</span>
+          <span class="filter-subtitle">Últimas consultas</span>
+        </div>
+      </button>
+      
+      <button class="filter-btn" [class.active]="activeFilter === 'search'" (click)="setFilter('search')">
+        <i class="fas fa-search"></i>
+        <div class="filter-content">
+          <span class="filter-title">Búsqueda</span>
+          <span class="filter-subtitle">Buscar por nombre</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Información del usuario -->
+  <div *ngIf="isAuthenticated && currentUser" class="user-info">
+    <h4 class="section-title">
+      <i class="fas fa-user"></i>
+      Usuario
+    </h4>
+    
+    <div class="user-card">
+      <div class="user-avatar">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <div class="user-details">
+        <div class="user-name">{{ currentUser.nombre }} {{ currentUser.apellido }}</div>
+        <div class="user-email">{{ currentUser.email }}</div>
+        <div class="user-role" [class.admin]="currentUser.rol === 'admin'">
+          <i [class]="currentUser.rol === 'admin' ? 'fas fa-crown' : 'fas fa-user'"></i>
+          {{ currentUser.rol === 'admin' ? 'Administrador' : 'Usuario Provincial' }}
+        </div>
+        <div class="user-provincia" *ngIf="currentUser.rol === 'provincial'">
+          {{ currentUser.provincia?.Descripcion || 'Provincia no disponible' }}
+        </div>
+        <div class="user-provincia" *ngIf="currentUser.rol === 'admin'">
+          Acceso completo a todas las provincias
+        </div>
+      </div>
+    </div>
+    
+    <button class="logout-btn" (click)="onLogout()">
+      <i class="fas fa-sign-out-alt"></i>
+      Cerrar Sesión
+    </button>
+  </div>
+
+  <!-- Información del sistema -->
+  <div class="system-info">
+    <h4 class="section-title">
+      <i class="fas fa-info-circle"></i>
+      Sistema
+    </h4>
+    
+    <div class="info-item">
+      <span class="info-label">Última actualización:</span>
+      <span class="info-value">{{ lastUpdate | date:'short' }}</span>
+    </div>
+    
+    <div class="info-item">
+      <span class="info-label">Estado:</span>
+      <span class="info-value status-online">
+        <i class="fas fa-circle"></i>
+        En línea
+      </span>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,131 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'styles/variables';
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; // Prevenir scroll en el body
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+// Bootstrap customizations
+.btn {
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+}
+
+// Botones con estilo PRM
+.btn-prm {
+  background: $prm-gradient-primary;
+  border: none;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  
+  &:hover {
+    background: $prm-blue-hover;
+    transform: translateY(-1px);
+    box-shadow: $prm-shadow-medium;
+    color: white;
+  }
+  
+  &:focus {
+    box-shadow: $prm-blue-focus;
+    color: white;
+  }
+}
+
+.btn-prm-outline {
+  background: transparent;
+  border: 2px solid $prm-blue-primary;
+  color: $prm-blue-primary;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  
+  &:hover {
+    background: $prm-blue-primary;
+    color: white;
+    transform: translateY(-1px);
+  }
+  
+  &:focus {
+    box-shadow: $prm-blue-focus;
+  }
+}
+
+.card {
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  padding: 10px 15px;
+  
+  &:focus {
+    border-color: $prm-blue-primary;
+    box-shadow: 0 0 0 0.2rem $prm-blue-focus;
+  }
+}
+
+// Utility classes
+.text-gradient {
+  background: $prm-gradient-text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Animation classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Scrollbar customization
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

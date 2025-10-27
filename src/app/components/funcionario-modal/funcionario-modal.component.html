@@ -1,0 +1,99 @@
+<!-- Modal Backdrop -->
+<div 
+  class="modal-backdrop" 
+  [class.show]="isVisible"
+  (click)="onBackdropClick($event)"
+  *ngIf="isVisible && funcionario">
+  
+  <!-- Modal Container -->
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- Close Button -->
+    <button class="close-btn" (click)="onCloseModal()">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      
+      <!-- Left Section - Photo -->
+      <div class="photo-section">
+        <div class="photo-container">
+          <img 
+            [src]="funcionario.fotoBase64 || getDefaultImage()" 
+            [alt]="funcionario.nombre"
+            class="funcionario-photo"
+            (error)="onImageError($event)">
+        </div>
+      </div>
+
+      <!-- Center Section - Info -->
+      <div class="info-section">
+        
+        <!-- Cargo -->
+        <div class="cargo-badge">
+          {{ funcionario.cargo }}
+        </div>
+
+        <!-- Nombre -->
+        <h2 class="funcionario-name">
+          {{ funcionario.nombre }}
+        </h2>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          
+          <!-- Teléfono -->
+          <div class="contact-item" *ngIf="funcionario.Telefono">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-details">
+              <span class="contact-value">{{ formatPhone(funcionario.Telefono) }}</span>
+            </div>
+          </div>
+
+          <!-- Cédula -->
+          <div class="contact-item" *ngIf="funcionario.Cedula">
+            <div class="contact-icon">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <div class="contact-details">
+              <span class="contact-value">{{ formatCedula(funcionario.Cedula) }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Section - Location -->
+      <div class="location-section">
+        
+        <!-- Province Label -->
+        <div class="location-label">PROVINCIA</div>
+        
+        <!-- Province Name -->
+        <div class="location-name">{{ provinciaName || 'REPÚBLICA DOMINICANA' }}</div>
+
+        <!-- Map Placeholder -->
+        <div class="map-container">
+          <div class="map-placeholder">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>{{ municipioName || provinciaName || 'República Dominicana' }}</span>
+          </div>
+        </div>
+
+        <!-- Dominican Flag -->
+        <div class="flag-container">
+          <img 
+            src="assets/images/bandera dominicana.svg" 
+            alt="Bandera Dominicana"
+            class="dominican-flag-svg"
+            (error)="onFlagError($event)">
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
